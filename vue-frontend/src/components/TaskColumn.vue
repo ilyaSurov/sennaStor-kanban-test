@@ -41,8 +41,53 @@ const handleDelete = (id: number) => store.deleteTask(id)
 </script>
 
 <style scoped>
-/* same as before */
-.column { @apply bg-gray-50 p-6 rounded-lg shadow-md w-80 min-h-[500px] mr-6; }
-.column h2 { @apply text-xl font-bold mb-4 text-gray-800; }
-.tasks-list { @apply space-y-3; }
+.column {
+  width: 384px;
+  min-height: 620px;
+  flex: 0 0 auto;
+  padding: 18px;
+  border-radius: calc(var(--radius-2xl) + 4px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(248, 250, 252, 0.66));
+  box-shadow: var(--shadow-medium);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+.column:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hard);
+  border-color: rgba(59, 130, 246, 0.24);
+}
+.column h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 6px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: rgba(15, 23, 42, 0.92);
+}
+.column h2::before {
+  content: '';
+  width: 8px;
+  height: 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 1), rgba(124, 58, 237, 1));
+  box-shadow: 0 10px 22px rgba(59, 130, 246, 0.22);
+}
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 6px 10px;
+}
+
+@media (max-width: 640px) {
+  .column {
+    width: 320px;
+    min-height: 560px;
+  }
+}
 </style>
