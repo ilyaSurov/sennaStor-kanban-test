@@ -14,16 +14,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, PropType } from 'vue'
+import { computed } from 'vue'
 import { useTasksStore } from '@/stores/tasks'
 import TaskCard from './TaskCard.vue'
 import type { Task } from '@/stores/tasks'
 
-interface Props {
+const props = withDefaults(defineProps<{
   status: Task['status']
-}
-
-const props = withDefaults(defineProps<Props>(), {})
+}>(), {})
 
 const store = useTasksStore()
 const title = computed(() => {
@@ -37,10 +35,8 @@ const title = computed(() => {
 
 const tasksInColumn = computed(() => store.tasks.filter(t => t.status === props.status))
 
-const handleUpdate = (task: Task) => store.updateTask(task.id, { 
-  status: task.status, 
-  title: task.title 
-})
+const handleUpdate = (task: Task) => 
+  store.updateTask(task.id, { status: task.status, title: task.title })
 const handleDelete = (id: number) => store.deleteTask(id)
 </script>
 

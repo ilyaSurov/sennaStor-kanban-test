@@ -4,7 +4,7 @@ import { ref } from 'vue'
 
 const API_BASE = 'http://localhost:3001/api'
 
-interface Task {
+export interface Task {
   id: number
   title: string
   status: 'todo' | 'inprogress' | 'done'
