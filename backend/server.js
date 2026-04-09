@@ -15,16 +15,23 @@ app.use(cors({
 app.use(express.json());
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 
-// Routes
+// API Routes - ДО 404!
 app.use('/api/tasks', tasksRouter);
-
-// Health check
 app.get('/health', (req, res) => res.json({ status: 'OK', timestamp: new Date().toISOString() }));
 
-// 404
-app.use('*', (req, res) => res.status(404).json({ error: 'Not found' }));
+// 404 handler - ПОСЛЕ всех роутов
+app.use((req, res) => {
+  res.status(404).json({ error: 'Endpoint not found' });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Internal server error' });
+});
 
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
   console.log(`Test API: http://localhost:${PORT}/api/tasks`);
+  console.log(`Health: http://localhost:${PORT}/health`);
 });
